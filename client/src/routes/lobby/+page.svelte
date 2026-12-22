@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { beforeNavigate } from "$app/navigation";
     import ActiveCard from "components/game/ActiveCard.svelte";
     import CardElement from "components/game/Card.svelte";
     import { Player } from "lib/player.svelte";
@@ -33,11 +32,10 @@
 
     let settingUnsubscriber: Unsubscriber | undefined;
 
-    $inspect(socket.socketState);
-
     socket.onReady(() => {
         // Client settings
         if (settingUnsubscriber) settingUnsubscriber();
+        if (localStorage.getItem("telemetry") === "false") return;
         settingUnsubscriber = settings.subscribe((value) => {
             socket.send(OutgoingMessageTopic.ClientUpdate, {
                 theme: localStorage.getItem(HAS_TRIED_THEMES_KEY) === "true" ? value.theme : undefined,
