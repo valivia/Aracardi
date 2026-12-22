@@ -2,3 +2,5 @@ addons
 import
 database
 *.env
+cards
+migrate
