@@ -1,3 +1,4 @@
 target/
 addons
 .env
+logs

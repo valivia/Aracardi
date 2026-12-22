@@ -26,6 +26,7 @@ pub struct Client {
     #[serde(serialize_with = "uuid::serde::hyphenated::serialize")]
     pub id: ClientId,
     pub is_host: bool,
+    pub is_telemetry_allowed: bool,
     pub session: SessionData,
     pub preferences: Option<ClientPreferences>,
     pub connection: ClientConnection,
@@ -38,6 +39,7 @@ impl Client {
         Client {
             id,
             is_host: false,
+            is_telemetry_allowed: true,
             connection,
             preferences: None,
             session: SessionData::default(),

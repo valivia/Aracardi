@@ -341,6 +341,21 @@ export class GameController {
         });
     }
 
+    private subscribeSocketToSettings() {
+        if (this.unsubscribeSocketSettings) this.unsubscribeSocketSettings();
+        if (localStorage.getItem("telemetry") === "false") {
+            return;
+        }
+
+        this.unsubscribeSocketSettings = this.settingsStore.subscribe((value) => {
+            this.socket?.send(OutgoingMessageTopic.ClientUpdate, {
+                theme: localStorage.getItem(HAS_TRIED_THEMES_KEY) === "true" ? value.theme : undefined,
+                loadImages: value.loadImages,
+                allowNsfw: value.allowNsfw,
+            });
+        });
+    }
+
     public async initializeWebsocket() {
         let socket;
 
@@ -374,13 +389,6 @@ export class GameController {
         this.syncState();
         this.socket.onReady(this.syncState.bind(this));
 
-        this.unsubscribeSocketSettings?.();
-        this.unsubscribeSocketSettings = this.settingsStore.subscribe((value) => {
-            this.socket?.send(OutgoingMessageTopic.ClientUpdate, {
-                theme: localStorage.getItem(HAS_TRIED_THEMES_KEY) === "true" ? value.theme : undefined,
-                loadImages: value.loadImages,
-                allowNsfw: value.allowNsfw,
-            });
-        });
+        this.subscribeSocketToSettings();
     }
 }

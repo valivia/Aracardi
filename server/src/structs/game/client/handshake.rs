@@ -99,7 +99,7 @@ impl Client {
                     .await;
                 }
                 Err(e) => {
-                    warn!("Parse error: {e}");
+                    warn!("[game] {join_code} | Parse error: {e}\nraw: {:.200}", text);
                     return Err(AuthError::ProtocolError);
                 }
                 _ => warn!("Unexpected message type during connect"),
